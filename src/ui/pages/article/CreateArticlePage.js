@@ -1,4 +1,3 @@
-import { expect } from '../../../common/helpers/pw';
 import { BasePage } from '../BasePage';
 import { InternalHeader } from '../../components/header/InternalHeader';
 import { ROUTES } from '../../constants/pageRoutes';
@@ -61,12 +60,6 @@ export class CreateArticlePage extends BasePage {
         await this.fillTagsField(article.tags);
       }
       await this.clickPublishArticleButton();
-    });
-  }
-
-  async assertErrorMessageContainsText(messageText) {
-    await this.step(`Assert the '${messageText}' error is shown`, async () => {
-      await expect(this.errorMessage).toContainText(messageText);
     });
   }
 }

@@ -37,18 +37,29 @@ export class SignUpPage extends BasePage {
     });
   }
 
+  async acceptWelcomeDialog() {
+    if (process.env.ENV_TYPE !== 'local') {
+      return;
+    }
+
+    await this.step(`Close the 'Welcome' alert`, async () => {
+      const alert = this.page.locator('.swal-modal');
+
+      await expect(alert).toContainText('Welcome!', { timeout: 15000 });
+      await this.page.getByRole('button', { name: 'OK' }).click();
+      await expect(this.page.locator('.swal-overlay--show-modal')).toHaveCount(
+        0,
+      );
+    });
+  }
+
   async submitSignUpForm(user) {
     await this.step(`Fill the 'Sign up' form`, async () => {
       await this.fillUsernameField(user.username);
       await this.fillEmailField(user.email);
       await this.fillPasswordField(user.password);
       await this.clickSignUpButton();
-    });
-  }
-
-  async assertErrorMessageContainsText(messageText) {
-    await this.step(`Assert the '${messageText}' error is shown`, async () => {
-      await expect(this.errorMessage).toContainText(messageText);
+      await this.acceptWelcomeDialog();
     });
   }
 }

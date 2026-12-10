@@ -5,9 +5,11 @@ export function generateNewUserData(logger = null) {
   const lastName = faker.person.lastName();
 
   const user = {
-    username: `${firstName}_${lastName}`.replaceAll(`'`).toLowerCase(),
-    email: `${firstName}_${faker.internet.email()}`.toLowerCase(),
-    password: faker.internet.password(),
+    username: `${firstName}_${lastName}`.replaceAll(`'`, '').toLowerCase(),
+    email: `${firstName}_${faker.internet.email()}`
+      .replaceAll(`'`, '')
+      .toLowerCase(),
+    password: `Aa1${faker.string.alphanumeric({ length: 8 })}`,
   };
 
   if (logger) {

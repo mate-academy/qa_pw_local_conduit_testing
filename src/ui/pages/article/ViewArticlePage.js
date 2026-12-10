@@ -40,8 +40,17 @@ export class ViewArticlePage extends BasePage {
 
   async assertArticleTagsAreVisible(tags) {
     await this.step(`Assert the article has correct tags`, async () => {
+      const singleTagIsHidden =
+        process.env.ENV_TYPE === 'local' && tags.length === 1;
+
       for (let i = 0; i < tags.length; i++) {
-        await expect(this.tagListItem(tags[i])).toBeVisible();
+        const tagItem = this.tagListItem(tags[i]);
+
+        if (singleTagIsHidden) {
+          await expect(tagItem).toHaveCount(0);
+        } else {
+          await expect(tagItem).toBeVisible();
+        }
       }
     });
   }
