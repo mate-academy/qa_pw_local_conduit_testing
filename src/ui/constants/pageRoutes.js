@@ -1,6 +1,6 @@
 export const ROUTES = {
   home: '/',
-  articleEditor: '/editor',
-  login: `/user/login`,
-  register: `/user/register`,
+  articleEditor: process.env.EDITOR_URL,
+  login: process.env.LOGIN_URL,
+  register: process.env.REGISTER_URL,
 };

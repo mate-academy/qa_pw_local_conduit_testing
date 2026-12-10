@@ -41,4 +41,17 @@ export class BasePage {
       await expect(this.page).toHaveURL(this.url());
     });
   }
+
+  async assertErrorMessageContainsText(messageText) {
+    await this.step(`Assert the '${messageText}' error is shown`, async () => {
+      if (process.env.ENV_TYPE === 'local') {
+        await expect(this.page.locator('.swal-modal')).toContainText(
+          messageText,
+        );
+        return;
+      }
+
+      await expect(this.errorMessage).toContainText(messageText);
+    });
+  }
 }

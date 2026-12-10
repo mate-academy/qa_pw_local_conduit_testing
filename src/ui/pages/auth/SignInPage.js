@@ -1,4 +1,3 @@
-import { expect } from '../../../common/helpers/pw';
 import { BasePage } from '../BasePage';
 import { ROUTES } from '../../constants/pageRoutes';
 
@@ -27,12 +26,6 @@ export class SignInPage extends BasePage {
   async clickSignInButton() {
     await this.step(`Click the 'Sign in' button`, async () => {
       await this.signInButton.click();
-    });
-  }
-
-  async assertErrorMessageContainsText(messageText) {
-    await this.step(`Assert the '${messageText}' error is shown`, async () => {
-      await expect(this.errorMessage).toContainText(messageText);
     });
   }
 }
